@@ -142,3 +142,21 @@ export async function voteCandidate(candidatId) {
 
   return result
 }
+
+export async function registerCandidateUser(data) {
+  const response = await fetch(`${API_URL}/auth/register-candidate`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  })
+
+  const result = await response.json()
+
+  if (!response.ok) {
+    throw new Error(result.message || 'Erreur lors de la création du compte candidat')
+  }
+
+  return result
+}

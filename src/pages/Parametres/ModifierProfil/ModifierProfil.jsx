@@ -230,7 +230,7 @@ export default function ModifierProfil() {
     }
 
     if (user.photo_url) {
-      return `https://voxstar.onrender.com${user.photo_url}`
+      return user.photo_url.startsWith("http") ? user.photo_url : `https://voxstar.onrender.com${user.photo_url}`
     }
 
     return ''

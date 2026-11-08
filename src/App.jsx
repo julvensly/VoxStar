@@ -17,6 +17,7 @@ import Candidat from './pages/Candidat/Candidat'
 import Concours from './pages/Concours/Concours'
 import MonCompte from './pages/MonCompte/MonCompte'
 import Inscription from './pages/Inscription/Inscription'
+import InscriptionCandidat from './pages/InscriptionCandidat/InscriptionCandidat.jsx'
 import Connexion from './pages/Connexion/Connexion'
 import Profile from './pages/Profile/Profile'
 
@@ -43,6 +44,7 @@ function App() {
           <Route path="/devenir-candidat" element={<Candidat />} />
           <Route path="/mon-compte" element={<MonCompte />} />
           <Route path="/inscription" element={<Inscription />} />
+          <Route path="/inscription-candidat" element={<InscriptionCandidat />} />
           <Route path="/connexion" element={<Connexion />} />
 
           <Route element={<ProtectedRoute />}>

@@ -50,7 +50,7 @@ export default function Profile() {
   }
 
   const photoUrl = user.photo_url
-    ? `${API_URL}${user.photo_url}`
+    ? (user.photo_url.startsWith('http') ? user.photo_url : `${API_URL.replace('/api', '')}${user.photo_url}`)
     : ''
 
   return (

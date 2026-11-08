@@ -1,11 +1,12 @@
 import express from 'express'
-import { register, login } from '../controllers/authController.js'
+import { register, registerCandidate, login } from '../controllers/authController.js'
 import { authenticateToken } from '../middleware/authMiddleware.js'
 import pool from '../config/database.js'
 
 const router = express.Router()
 
 router.post('/register', register)
+router.post('/register-candidate', registerCandidate)
 
 router.post('/login', login)
 

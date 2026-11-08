@@ -163,11 +163,9 @@ function Concours() {
         <div className="concours-list">
           {concours.map((item) => {
             const imageUrl = item.photo_url
-              ? 
-              item.photo_url.startsWith('http') 
-              ?
-              item.photo_url:
-              `${SERVER_URL}${item.photo_url}`
+            const imageUrl = item.photo_url
+              ? (item.photo_url.startsWith('http') ? item.photo_url : `${API_URL.replace('/api', '')}${item.photo_url}`)
+              : null
               : null
 
             return (

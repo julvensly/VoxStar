@@ -243,7 +243,7 @@ function GererCandidats() {
                   <div className="admin-candidate-main-photo">
                     {candidate.photo_url ? (
                       <img
-                        src={`${API_URL}${candidate.photo_url}`}
+                        src={candidate.photo_url.startsWith('http') ? candidate.photo_url : `${API_URL.replace('/api', '')}${candidate.photo_url}`}
                         alt={`Photo de ${candidate.full_name}`}
                         loading="lazy"
                       />

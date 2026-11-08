@@ -188,7 +188,7 @@ function Candidates() {
 
                   {candidate.photo_url && (
                     <img
-                      src={`${SERVEUR_URL}${candidate.photo_url}`}
+                      src={candidate.photo_url.startsWith('http') ? candidate.photo_url : `${API_URL.replace('/api', '')}${candidate.photo_url}`}
                       alt={candidate.full_name}
                       style={{
                         position: 'absolute',

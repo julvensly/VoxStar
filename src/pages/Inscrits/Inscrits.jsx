@@ -172,7 +172,7 @@ function Inscrits() {
   }
 
   const imageUrl = concours.photo_url
-    ? `${SERVER_URL}${concours.photo_url}`
+    ? (concours.photo_url.startsWith('http') ? concours.photo_url : `${SERVER_URL}${concours.photo_url}`)
     : null
 
   return (
