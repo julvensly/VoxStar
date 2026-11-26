@@ -314,3 +314,35 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Bouton partage */
+
+.concours-share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 12px 20px;
+  border: 1px solid #111;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.concours-share-button:hover {
+  background: #111111;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.concours-share-button:active {
+  transform: translateY(0);
+}

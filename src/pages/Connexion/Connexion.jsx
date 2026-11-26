@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { loginUser } from '../../services/api'
 import './Connexion.css'
 
 export default function Connexion() {
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [formData, setFormData] = useState({
     email: '',
@@ -52,7 +53,7 @@ export default function Connexion() {
       )
 
       // Remplace la page connexion dans l'historique
-      navigate('/profile', { replace: true })
+      navigate(location.state?.from || '/profile', { replace: true })
 
     } catch (err) {
       setError(

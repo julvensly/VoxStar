@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute.jsx'
 
 import Inscrits from './pages/Inscrits/Inscrits.jsx'
+import VoteConcours from './pages/VoteConcours/VoteConcours.jsx'
 import CreerConcours from './pages/Admin/CreerConcours/CreerConcours.jsx'
 import GererConcours from './pages/Admin/GererConcours/GererConcours.jsx'
 import GererCandidats from './pages/Admin/GererCandidats/GererCandidats.jsx'
@@ -35,6 +36,7 @@ function App() {
       <div className="app-content">
         <Routes>
           <Route path="/inscrits/:concoursId" element={<Inscrits />} />
+          <Route path="/vote/:concoursId" element={<VoteConcours />} />
           <Route path="/" element={<Home />} />
           <Route path="/classement" element={<Ranking />} />
           

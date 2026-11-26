@@ -86,6 +86,27 @@ function Concours() {
         return status || 'Non défini'
     }
   }
+  const shareConcours = async (concoursId, concoursName) => {
+    const url = `${window.location.origin}/vote/${concoursId}`
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: concoursName,
+          text: `Découvrez le concours ${concoursName} sur VoxStar.`,
+          url
+        })
+      } else {
+        await navigator.clipboard.writeText(url)
+        window.alert("Lien du concours copié avec succès !")
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        window.alert("Impossible de partager ce concours.")
+      }
+    }
+  }
+
 
   if (loading) {
     return (
@@ -272,6 +293,7 @@ function Concours() {
                       <span>3e tour</span>
 
                       <strong>
+
                         {formatDate(
                           item.troisieme_debut
                         )}
@@ -293,6 +315,14 @@ function Concours() {
                     }
                   >
                     INSKRI
+                  </button>
+
+                  <button
+                    type="button"
+                    className="concours-share-button"
+                    onClick={() => shareConcours(item.id, item.name)}
+                  >
+                    PARTAGER
                   </button>
                 </div>
               </article>
