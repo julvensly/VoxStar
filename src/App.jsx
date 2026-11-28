@@ -9,6 +9,7 @@ import GererCandidats from './pages/Admin/GererCandidats/GererCandidats.jsx'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import TestPopup from './components/TestPopup/TestPopup.jsx'
 
 import Home from './pages/Home'
 import Ranking from './pages/Ranking/Ranking'
@@ -32,6 +33,7 @@ function App() {
   return (
     <BrowserRouter>
       <Navbar />
+      <TestPopup />
 
       <div className="app-content">
         <Routes>
