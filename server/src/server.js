@@ -15,6 +15,7 @@ import voteRoutes from './routes/voteRoutes.js'
 import rankingRoutes from './routes/rankingRoutes.js'
 import profileRoutes from './routes/profileRoutes.js'
 import statusRoutes from './routes/statusRoutes.js'
+import shareRoutes from './routes/shareRoutes.js'
 dotenv.config()
 
 const app = express()
@@ -25,6 +26,7 @@ const PORT = process.env.PORT || 5000
 
 app.use(cors())
 app.use(express.json())
+app.use('/share', shareRoutes)
 app.use(express.urlencoded({ extended: true }))
 
 

@@ -105,8 +105,8 @@ export default function VoteConcours() {
   }
 
   const shareLink = async (candidateId = null) => {
-    const url = `${window.location.origin}/vote/${concoursId}${
-      candidateId ? `#candidate-${candidateId}` : ''
+    const url = `https://voxstar.onrender.com/share/concours/${concoursId}${
+      candidateId ? `?candidate=${candidateId}` : ''
     }`
 
     try {

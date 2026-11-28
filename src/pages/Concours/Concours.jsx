@@ -87,7 +87,7 @@ function Concours() {
     }
   }
   const shareConcours = async (concoursId, concoursName) => {
-    const url = `${window.location.origin}/vote/${concoursId}`
+    const url = "https://voxstar.onrender.com/share/concours/" + concoursId
 
     try {
       if (navigator.share) {
