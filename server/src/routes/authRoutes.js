@@ -17,6 +17,7 @@ router.get('/me', authenticateToken, async (req, res) => {
          id,
          full_name,
          email,
+         phone,
          role,
          photo_url,
          created_at

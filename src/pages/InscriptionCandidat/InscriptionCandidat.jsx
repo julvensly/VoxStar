@@ -9,6 +9,7 @@ export default function InscriptionCandidat() {
   const [formData, setFormData] = useState({
     full_name: '',
     email: '',
+    phone: '',
     password: '',
     confirmPassword: ''
   })
@@ -27,12 +28,12 @@ export default function InscriptionCandidat() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-
     setError('')
 
     if (
-      !formData.full_name ||
-      !formData.email ||
+      !formData.full_name.trim() ||
+      !formData.email.trim() ||
+      !formData.phone.trim() ||
       !formData.password ||
       !formData.confirmPassword
     ) {
@@ -53,20 +54,17 @@ export default function InscriptionCandidat() {
     try {
       setLoading(true)
 
-      // Création du compte uniquement
       await registerCandidateUser({
-        full_name: formData.full_name,
-        email: formData.email,
+        full_name: formData.full_name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
         password: formData.password
       })
 
-      // Après inscription → page connexion
       navigate('/connexion', { replace: true })
 
     } catch (err) {
-      setError(
-        err.message || 'Une erreur est survenue'
-      )
+      setError(err.message || 'Une erreur est survenue')
     } finally {
       setLoading(false)
     }
@@ -74,7 +72,6 @@ export default function InscriptionCandidat() {
 
   return (
     <main className="auth-page">
-
       <div className="auth-card">
 
         <div className="auth-header">
@@ -102,7 +99,9 @@ export default function InscriptionCandidat() {
               placeholder="Votre nom complet"
               value={formData.full_name}
               onChange={handleChange}
+              autoComplete="name"
               disabled={loading}
+              required
             />
           </div>
 
@@ -118,7 +117,27 @@ export default function InscriptionCandidat() {
               placeholder="exemple@email.com"
               value={formData.email}
               onChange={handleChange}
+              autoComplete="email"
               disabled={loading}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="phone">
+              Numéro de téléphone
+            </label>
+
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="+509XXXXXXXX"
+              value={formData.phone}
+              onChange={handleChange}
+              autoComplete="tel"
+              disabled={loading}
+              required
             />
           </div>
 
@@ -134,7 +153,9 @@ export default function InscriptionCandidat() {
               placeholder="Votre mot de passe"
               value={formData.password}
               onChange={handleChange}
+              autoComplete="new-password"
               disabled={loading}
+              required
             />
           </div>
 
@@ -150,7 +171,9 @@ export default function InscriptionCandidat() {
               placeholder="Confirmez votre mot de passe"
               value={formData.confirmPassword}
               onChange={handleChange}
+              autoComplete="new-password"
               disabled={loading}
+              required
             />
           </div>
 
@@ -161,21 +184,19 @@ export default function InscriptionCandidat() {
           >
             {loading
               ? 'Création du compte...'
-              : "Créer mon compte candidat"}
+              : 'Créer mon compte candidat'}
           </button>
 
         </form>
 
         <p className="auth-footer">
           Vous avez déjà un compte ?{' '}
-
           <Link to="/connexion">
             Se connecter
           </Link>
-        </p>
+      </p>
 
       </div>
-
     </main>
   )
 }

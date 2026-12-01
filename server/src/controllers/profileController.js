@@ -90,7 +90,7 @@ export async function updateProfileName(req, res) {
       `UPDATE users
        SET full_name = $1
        WHERE id = $2
-       RETURNING id, full_name, email, role, photo_url, created_at`,
+       RETURNING id, full_name, email, phone, role, photo_url, created_at`,
       [newName, req.user.id]
     )
 
@@ -125,7 +125,7 @@ export async function updateProfilePhoto(req, res) {
       `UPDATE users
        SET photo_url = $1
        WHERE id = $2
-       RETURNING id, full_name, email, role, photo_url, created_at`,
+       RETURNING id, full_name, email, phone, role, photo_url, created_at`,
       [photoUrl, req.user.id]
     )
 

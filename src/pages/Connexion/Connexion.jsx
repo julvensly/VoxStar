@@ -8,7 +8,7 @@ export default function Connexion() {
   const location = useLocation()
 
   const [formData, setFormData] = useState({
-    email: '',
+    identifier: '',
     password: ''
   })
 
@@ -26,11 +26,10 @@ export default function Connexion() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-
     setError('')
 
-    if (!formData.email || !formData.password) {
-      setError('Email et mot de passe sont obligatoires')
+    if (!formData.identifier.trim() || !formData.password) {
+      setError('E-mail ou numéro de téléphone et mot de passe obligatoires')
       return
     }
 
@@ -38,27 +37,23 @@ export default function Connexion() {
       setLoading(true)
 
       const response = await loginUser({
-        email: formData.email,
+        identifier: formData.identifier.trim(),
         password: formData.password
       })
 
-      localStorage.setItem(
-        'voxstar_token',
-        response.token
-      )
+      localStorage.setItem('voxstar_token', response.token)
 
       localStorage.setItem(
         'voxstar_user',
         JSON.stringify(response.user)
       )
 
-      // Remplace la page connexion dans l'historique
-      navigate(location.state?.from || '/profile', { replace: true })
+      navigate(location.state?.from || '/profile', {
+        replace: true
+      })
 
     } catch (err) {
-      setError(
-        err.message || 'Email ou mot de passe incorrect'
-      )
+      setError(err.message || 'Identifiant ou mot de passe incorrect')
     } finally {
       setLoading(false)
     }
@@ -66,7 +61,6 @@ export default function Connexion() {
 
   return (
     <main className="auth-page">
-
       <div className="auth-card">
 
         <div className="auth-header">
@@ -83,19 +77,20 @@ export default function Connexion() {
         <form onSubmit={handleSubmit}>
 
           <div className="form-group">
-            <label htmlFor="email">
-              Adresse e-mail
+            <label htmlFor="identifier">
+              E-mail ou numéro de téléphone
             </label>
 
             <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="exemple@email.com"
-              value={formData.email}
+              id="identifier"
+              name="identifier"
+              type="text"
+              placeholder="E-mail ou +509XXXXXXXX"
+              value={formData.identifier}
               onChange={handleChange}
               disabled={loading}
-              autoComplete="email"
+              autoComplete="username"
+              required
             />
           </div>
 
@@ -113,6 +108,7 @@ export default function Connexion() {
               onChange={handleChange}
               disabled={loading}
               autoComplete="current-password"
+              required
             />
           </div>
 
@@ -128,14 +124,12 @@ export default function Connexion() {
 
         <p className="auth-footer">
           Vous n'avez pas encore de compte ?{' '}
-
           <Link to="/inscription">
             S'inscrire
           </Link>
         </p>
 
       </div>
-
     </main>
   )
 }
