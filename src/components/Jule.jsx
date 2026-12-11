@@ -17,6 +17,16 @@ function Jule() {
     navigate(path)
   }
 
+  const openProfile = () => {
+    const token = localStorage.getItem('voxstar_token')
+
+    if (token) {
+      navigate('/profile')
+    } else {
+      navigate('/mon-compte')
+    }
+  }
+
   return (
     <div className="julefoot">
       <div className="jules">
@@ -25,7 +35,6 @@ function Jule() {
           type="button"
           className={`jule-item ${location.pathname === '/menu' ? 'active' : ''}`}
           onClick={() => openPage('/menu')}
-          aria-label="Ouvrir le menu"
         >
           <MenuIcon size={21} />
           <span>Menu</span>
@@ -51,8 +60,14 @@ function Jule() {
 
         <button
           type="button"
-          className={`jule-item ${location.pathname === '/mon-compte' ? 'active' : ''}`}
-          onClick={() => openPage('/mon-compte')}
+          className={`jule-item ${
+            location.pathname === '/profile' ||
+            location.pathname === '/mon-compte' ||
+            location.pathname.startsWith('/parametres')
+              ? 'active'
+              : ''
+          }`}
+          onClick={openProfile}
         >
           <UserRound size={21} />
           <span>Profile</span>
