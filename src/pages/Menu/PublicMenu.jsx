@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { X, ScrollText, Phone } from 'lucide-react'
 import './Menu.css'
 
 function PublicMenu({ onClose }) {
@@ -13,7 +14,6 @@ function PublicMenu({ onClose }) {
     <aside className="menu-panel open">
 
       <div className="menu-header">
-
         <img
           src="/Start.png"
           alt="VoxStar"
@@ -25,43 +25,19 @@ function PublicMenu({ onClose }) {
           onClick={onClose}
           aria-label="Fermer le menu"
         >
-          ×
+          <X size={23} />
         </button>
-
       </div>
 
       <nav className="menu-content">
 
-        <button
-          className="menu-profile"
-          onClick={() =>
-            openPage('/mon-compte')
-          }
-        >
-          <span className="menu-profile-icon">
-            👤
-          </span>
-
-          <span>Mon compte</span>
+        <button onClick={() => openPage('/reglement')}>
+          <ScrollText size={23} />
+          <span>Règlement du concours</span>
         </button>
 
-        <button
-          onClick={() =>
-            openPage('/reglement')
-          }
-        >
-          📜
-          <span>
-            Règlement du concours
-          </span>
-        </button>
-
-        <button
-          onClick={() =>
-            openPage('/contact')
-          }
-        >
-          📞
+        <button onClick={() => openPage('/contact')}>
+          <Phone size={23} />
           <span>Contact</span>
         </button>
 

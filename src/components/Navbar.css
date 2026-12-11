@@ -7,12 +7,9 @@
   position: relative;
   width: 100%;
   height: 52px;
-
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-
+  background: #000000;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
   z-index: 1000;
-
   transition: box-shadow 0.2s ease;
 }
 
@@ -21,18 +18,54 @@
   top: 0;
   left: 0;
   right: 0;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+}
 
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+.navbar-christmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  display: flex;
+  justify-content: space-around;
+  overflow: hidden;
+}
+
+.navbar-christmas-lights span {
+  font-size: 9px;
+  line-height: 3px;
+  color: #f1d477;
+  text-shadow: 0 0 6px #f1d477;
+  animation: christmas-light 1.8s infinite alternate;
+}
+
+.navbar-christmas-lights span:nth-child(2n) {
+  color: #e94b55;
+  text-shadow: 0 0 6px #e94b55;
+  animation-delay: 0.5s;
+}
+
+.navbar-christmas-lights span:nth-child(3n) {
+  color: #ffffff;
+  text-shadow: 0 0 6px #ffffff;
+  animation-delay: 0.9s;
+}
+
+@keyframes christmas-light {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .navbar-container {
   width: 100%;
   height: 52px;
-
   padding: 0 12px;
-
   box-sizing: border-box;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,21 +74,13 @@
 .navbar-back {
   width: 36px;
   height: 36px;
-
   padding: 0;
-
   border: none;
   background: transparent;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  font-size: 29px;
-  font-weight: 300;
-
-  color: #111111;
-
+  color: #ffffff;
   cursor: pointer;
 }
 
@@ -63,20 +88,26 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-
   font-size: 22px;
-  font-weight: 700;
-
-  letter-spacing: 0.8px;
-
-  color: #111111;
-
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #f1d477;
   white-space: nowrap;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+.navbar-logo-star {
+  font-size: 15px;
+  margin-right: 5px;
+}
+
+.navbar-logo-tree {
+  font-size: 16px;
+  margin-left: 5px;
 }
 
 .navbar-actions {
   margin-left: auto;
-
   display: flex;
   align-items: center;
 }
@@ -84,25 +115,22 @@
 .navbar-menu {
   width: 38px;
   height: 38px;
-
   padding: 0;
-
   border: none;
   background: transparent;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  font-size: 28px;
-  line-height: 1;
-
-  color: #333333;
-
+  color: #ffffff;
   cursor: pointer;
 }
 
-.navbar-back:active,
-.navbar-menu:active {
+.navbar-back:active {
   transform: scale(0.92);
+}
+
+@media (max-width: 350px) {
+  .navbar-logo {
+    font-size: 19px;
+  }
 }

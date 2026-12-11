@@ -6,11 +6,11 @@ export default function TestPopup() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const alreadyShown = sessionStorage.getItem('voxstar_test_popup')
+    const alreadyShown = sessionStorage.getItem('voxstar_christmas_popup')
 
     if (!alreadyShown) {
       setVisible(true)
-      sessionStorage.setItem('voxstar_test_popup', 'true')
+      sessionStorage.setItem('voxstar_christmas_popup', 'true')
     }
   }, [])
 
@@ -28,6 +28,11 @@ export default function TestPopup() {
         aria-modal="true"
         aria-labelledby="test-popup-title"
       >
+        <div className="christmas-decoration">
+          <span>❄</span>
+          <span>❄</span>
+        </div>
+
         <button
           className="test-popup-close"
           onClick={closePopup}
@@ -36,19 +41,19 @@ export default function TestPopup() {
           ×
         </button>
 
-        <div className="test-popup-image">
-          <img src="/eze.png" alt="VoxStar" />
-        </div>
-
         <div className="test-popup-content">
 
           <span className="test-popup-label">
-            VOXSTAR
+             VOXSTAR CHRISTMAS EDITION 
           </span>
 
           <h2 id="test-popup-title">
-            BIENVENUE SUR VOXSTAR !
+            JOYEUSES FÊTES !
           </h2>
+
+          <div className="christmas-divider">
+            ✦ ❄ ✦
+          </div>
 
           <p>
             Nous préparons le lancement officiel de VoxStar,
@@ -56,7 +61,7 @@ export default function TestPopup() {
           </p>
 
           <div className="test-popup-date">
-            Lancement officiel prévu pour 2027
+             Lancement officiel prévu pour 2027
           </div>
 
           <p>
@@ -98,14 +103,19 @@ export default function TestPopup() {
             className="test-popup-button"
             onClick={closePopup}
           >
-            PARTICIPER AUX CONCOURS TESTS
+            PARTICIPER AUX CONCOURS TESTS 
           </Link>
 
           <p className="test-popup-thanks">
-            Merci d'avoir choisi VoxStar !
+            Joyeuses fêtes et merci d'avoir choisi VoxStar !
           </p>
 
         </div>
+
+        <div className="christmas-bottom">
+           JOYEUX NOËL • VOXSTAR 2026 
+        </div>
+
       </div>
     </div>
   )

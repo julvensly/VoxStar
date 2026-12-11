@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react'
-import {
-  useLocation,
-  useNavigate
-} from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 
 import './Navbar.css'
-import Menu from './Menu/Menu'
 
 function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
   const navigate = useNavigate()
@@ -19,42 +15,26 @@ function Navbar() {
       setIsScrolled(window.scrollY > 5)
     }
 
-    window.addEventListener(
-      'scroll',
-      handleScroll
-    )
-
+    window.addEventListener('scroll', handleScroll)
     handleScroll()
 
     return () => {
-      window.removeEventListener(
-        'scroll',
-        handleScroll
-      )
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [])
 
   const handleBack = () => {
-    const currentPath =
-      location.pathname
+    const currentPath = location.pathname
 
-    if (currentPath === '/') {
-      return
-    }
+    if (currentPath === '/') return
 
     if (currentPath === '/profile') {
-      navigate('/', {
-        replace: true
-      })
-
+      navigate('/', { replace: true })
       return
     }
 
     if (window.history.length <= 1) {
-      navigate('/', {
-        replace: true
-      })
-
+      navigate('/', { replace: true })
       return
     }
 
@@ -62,60 +42,41 @@ function Navbar() {
   }
 
   return (
-    <>
-      <div className="navbar-slot">
+    <div className="navbar-slot">
+      <nav
+        className={`navbar ${
+          isScrolled ? 'navbar-scrolled' : ''
+        }`}
+      >
+        <div className="navbar-christmas-lights">
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+        </div>
 
-        <nav
-          className={`navbar ${
-            isScrolled
-              ? 'navbar-scrolled'
-              : ''
-          }`}
-        >
+        <div className="navbar-container">
 
-          <div className="navbar-container">
+          <button
+            type="button"
+            className="navbar-back"
+            onClick={handleBack}
+            aria-label="Retour"
+          >
+            <ArrowLeft size={22} strokeWidth={2.5} />
+          </button>
 
-            <button
-              type="button"
-              className="navbar-back"
-              onClick={handleBack}
-              aria-label="Retour"
-            >
-              ←
-            </button>
-
-            <div className="navbar-logo">
-              VOXSTAR
-            </div>
-
-            <div className="navbar-actions">
-
-              <button
-                type="button"
-                className="navbar-menu"
-                onClick={() =>
-                  setIsMenuOpen(true)
-                }
-                aria-label="Ouvrir le menu"
-              >
-                ☰
-              </button>
-
-            </div>
-
+          <div className="navbar-logo">
+            <span className="navbar-logo-star">✦</span>
+            VOXSTAR
           </div>
 
-        </nav>
-
-      </div>
-
-      <Menu
-        isOpen={isMenuOpen}
-        onClose={() =>
-          setIsMenuOpen(false)
-        }
-      />
-    </>
+        </div>
+      </nav>
+    </div>
   )
 }
 

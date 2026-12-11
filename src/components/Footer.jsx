@@ -9,14 +9,24 @@ const partner = {
 function Footer() {
   return (
     <footer className="footer">
+
+      <div className="footer-christmas-top">
+        <span>✦</span>
+        <span>✦</span>
+      </div>
+
       <div className="footer-container">
 
         <div className="footer-brand">
-          <h2>VOXSTAR</h2>
+          <h2>VOXSTAR <span>✦</span></h2>
           <p>Votre voix, leur moment.</p>
+          <div className="footer-christmas-message">
+             Joyeuses fêtes et meilleurs vœux !
+          </div>
         </div>
 
         <div className="footer-partners">
+
           <h3>Partenaire</h3>
 
           <a
@@ -33,9 +43,11 @@ function Footer() {
           </a>
 
           <p className="partner-name">{partner.name}</p>
+
         </div>
 
         <div className="footer-bottom">
+
           <p className="footer-age-warning">
             Déconseillé aux moins de 18 ans.
           </p>
@@ -45,9 +57,15 @@ function Footer() {
           <p className="footer-version">
             Version 1.0.1
           </p>
+
         </div>
 
       </div>
+
+      <div className="footer-christmas-bottom">
+         VOXSTAR CHRISTMAS EDITION 2026 
+      </div>
+
     </footer>
   )
 }

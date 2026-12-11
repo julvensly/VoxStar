@@ -20,8 +20,8 @@
   width: 310px;
   max-width: 85%;
   height: 100vh;
-  background: #ffffff;
-  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+  background: transparent;
+  box-shadow: none;
   transform: translateX(100%);
   transition: transform 0.3s ease;
   z-index: 1000;
@@ -33,12 +33,13 @@
 }
 
 .menu-header {
-  height: 75px;
+  min-height: 75px;
   padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  background: transparent;
 }
 
 .menu-logo {
@@ -51,12 +52,10 @@
 .menu-close {
   width: 42px;
   height: 42px;
-  border: none;
+  border: 1px solid #d4af37;
   border-radius: 50%;
-  background: #f1f3f7;
-  color: #111827;
-  font-size: 28px;
-  line-height: 1;
+  background: #000000;
+  color: #d4af37;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -65,53 +64,65 @@
 }
 
 .menu-close:hover {
-  background: #e5e7eb;
+  background: #d4af37;
+  color: #000000;
   transform: rotate(90deg);
 }
 
 .menu-content {
   padding: 18px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .menu-content button {
   width: 100%;
-  min-height: 54px;
-  padding: 12px 14px;
-  border: none;
+  min-height: 105px;
+  padding: 12px 8px;
+  border: 1px solid rgba(212, 175, 55, 0.65);
   border-radius: 12px;
-  background: transparent;
-  color: #1f2937;
+  background: #000000;
+  color: #ffffff;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  text-align: left;
-  font-size: 15px;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
+.menu-content button svg {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
 .menu-content button:hover {
-  background: #f3f6ff;
-  color: #2563eb;
-  transform: translateX(3px);
+  background: #171717;
+  border-color: #f5d76e;
+  transform: translateY(-3px);
+}
+
+.menu-content button span {
+  color: #ffffff;
 }
 
 .menu-profile {
-  margin-bottom: 8px;
-  background: #f3f6ff !important;
-  color: #2563eb !important;
+  margin-bottom: 0;
+  background: #000000 !important;
+  color: #ffffff !important;
 }
 
 .menu-profile-icon {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #2563eb;
-  color: #ffffff;
+  background: #d4af37;
+  color: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -125,7 +136,7 @@
   }
 
   .menu-header {
-    height: 70px;
+    min-height: 70px;
     padding: 0 16px;
   }
 
@@ -136,5 +147,35 @@
 
   .menu-content {
     padding: 15px 12px;
+    gap: 10px;
   }
+
+  .menu-content button {
+    min-height: 100px;
+    font-size: 12px;
+  }
+}
+
+/* Menu kòm yon paj nòmal */
+.menu-page {
+  width: 100%;
+  min-height: 60vh;
+}
+
+.menu-page .menu-panel {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 60vh;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+
+.menu-page .menu-panel.open {
+  transform: none;
 }

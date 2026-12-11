@@ -1,0 +1,79 @@
+.julefoot {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  padding: 0;
+  box-sizing: border-box;
+  background: #000000;
+}
+
+.jules {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 9px 3px;
+  box-sizing: border-box;
+
+  background: #000000;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+
+  box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.4);
+}
+
+.jule-item {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  padding: 3px 1px;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: #92929f;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.jule-item svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.jule-item span {
+  white-space: nowrap;
+}
+
+.jule-item.active {
+  color: #f1d477;
+}
+
+.jule-item:active {
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .jule-item {
+    font-size: 12px;
+  }
+
+  .jule-item svg {
+    width: 22px;
+    height: 22px;
+  }
+}

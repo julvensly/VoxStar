@@ -1,26 +1,57 @@
 .footer {
+  position: relative;
   width: 100%;
-  background: #0066cc;
-  color: #fff;
+  background: #000000;
+  color: #ffffff;
   margin-top: 40px;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.footer-christmas-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding-top: 22px;
+  color: #f1d477;
+  font-size: 23px;
+}
+
+.footer-christmas-top span:nth-child(2) {
+  font-size: 34px;
+  filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.4));
 }
 
 .footer-container {
   width: 100%;
-  padding: 35px 20px 20px;
+  padding: 22px 20px 20px;
   box-sizing: border-box;
   text-align: center;
 }
 
 .footer-brand h2 {
   margin: 0 0 8px;
-  font-size: 24px;
-  letter-spacing: 1px;
+  font-size: 27px;
+  letter-spacing: 2px;
+  color: #f1d477;
+}
+
+.footer-brand h2 span {
+  font-size: 15px;
 }
 
 .footer-brand p {
   margin: 0;
   font-size: 14px;
+  color: #ffffff;
+}
+
+.footer-christmas-message {
+  margin-top: 15px;
+  color: #f1d477;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .footer-partners {
@@ -33,18 +64,21 @@
 .footer-partners h3 {
   margin: 0 0 18px;
   font-size: 17px;
+  color: #f1d477;
 }
 
 .partner-logo {
   width: 100px;
   height: 70px;
   padding: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   transition: transform 0.2s ease;
+  background: #111111;
 }
 
 .partner-logo:hover {
@@ -61,32 +95,59 @@
   margin: 8px 0 0;
   font-size: 14px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .footer-bottom {
   margin-top: 30px;
   padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid rgba(212, 175, 55, 0.4);
 }
 
 .footer-bottom p {
-  margin: 0;
+  margin: 8px 0;
   font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  .footer-container {
-    padding: 30px 15px 15px;
-  }
-
-  .partner-logo {
-    width: 90px;
-    height: 65px;
-  }
+  color: #e8e8e8;
 }
 
 .footer-age-warning {
   margin-top: 8px !important;
   font-size: 12px !important;
   font-weight: 600;
+  color: #f1d477 !important;
+}
+
+.footer-version {
+  opacity: 0.75;
+}
+
+.footer-christmas-bottom {
+  padding: 13px 8px;
+  text-align: center;
+  background: #080808;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  color: #f1d477;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    padding: 20px 15px 15px;
+  }
+
+  .partner-logo {
+    width: 90px;
+    height: 65px;
+  }
+
+  .footer-brand h2 {
+    font-size: 24px;
+  }
+
+  .footer-christmas-bottom {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
 }

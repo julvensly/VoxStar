@@ -10,7 +10,7 @@ import GererCandidats from './pages/Admin/GererCandidats/GererCandidats.jsx'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import TestPopup from './components/TestPopup/TestPopup.jsx'
-
+import  Jule from './components/Jule'
 import Home from './pages/Home'
 import Ranking from './pages/Ranking/Ranking'
 import Reglement from './pages/Reglement/Reglement'
@@ -22,6 +22,7 @@ import Inscription from './pages/Inscription/Inscription'
 import InscriptionCandidat from './pages/InscriptionCandidat/InscriptionCandidat.jsx'
 import Connexion from './pages/Connexion/Connexion'
 import Profile from './pages/Profile/Profile'
+import Menu from './pages/Menu/Menu'
 
 import Parametres from './pages/Parametres/Parametres'
 import ModifierProfil from './pages/Parametres/ModifierProfil/ModifierProfil'
@@ -37,6 +38,7 @@ function App() {
 
       <div className="app-content">
         <Routes>
+          <Route path="/menu" element={<Menu />} />
           <Route path="/inscrits/:concoursId" element={<Inscrits />} />
           <Route path="/vote/:concoursId" element={<VoteConcours />} />
           <Route path="/" element={<Home />} />
@@ -67,6 +69,7 @@ function App() {
       </div>
 
       <Footer />
+<Jule />
     </BrowserRouter>
   )
 }
