@@ -6,6 +6,7 @@ import {
   getQuestionsByCategorie,
   createQuestion,
   configurerQuestionsEvenement,
+  getQuestionsEvenement
 } from '../controllers/questionsEvenementsController.js'
 
 const router = express.Router()
@@ -36,12 +37,12 @@ router.post(
 router.post(
   '/evenements/:evenementId/configurer',
   authenticateToken,
-  configurerQuestionsEvenement,
+  configurerQuestionsEvenement
 )
 
-
+// Chaje kesyon yon evènman pou patisipan
 router.get(
-  "/evenements/:evenementId",
+  '/evenements/:evenementId',
   authenticateToken,
   getQuestionsEvenement
 )
