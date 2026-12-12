@@ -18,6 +18,7 @@ import Contact from './pages/Contact/Contact'
 import Candidat from './pages/Candidat/Candidat'
 import Concours from './pages/Concours/Concours'
 import Evenements from './pages/Evenements/Evenements.jsx'
+import CreerEvenement from './pages/CreerEvenement/CreerEvenement.jsx'
 import MesEvenements from './pages/MesEvenements/MesEvenements.jsx'
 import MonCompte from './pages/MonCompte/MonCompte'
 import Inscription from './pages/Inscription/Inscription'
@@ -59,6 +60,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/profile" element={<Profile />} />
             <Route path="/mes-evenements" element={<MesEvenements />} />
+            <Route path="/creer-evenement" element={<CreerEvenement />} />
             <Route path="/parametres" element={<Parametres />} />
             <Route path="/parametres/profil" element={<ModifierProfil />} />
             <Route path="/parametres/informations" element={<Informations />} />

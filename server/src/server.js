@@ -17,6 +17,7 @@ import profileRoutes from './routes/profileRoutes.js'
 import statusRoutes from './routes/statusRoutes.js'
 import shareRoutes from './routes/shareRoutes.js'
 import evenementsRoutes from './routes/evenementsRoutes.js'
+import questionsEvenementsRoutes from './routes/questionsEvenementsRoutes.js'
 dotenv.config()
 
 const app = express()
@@ -43,6 +44,7 @@ app.use('/api/ranking', rankingRoutes)
 app.use('/api/profile', profileRoutes)
 app.use('/api/status', statusRoutes)
 app.use('/api/evenements', evenementsRoutes)
+app.use('/api/questions-evenements', questionsEvenementsRoutes)
 app.get('/api', (req, res) => {
   res.json({
     success: true,

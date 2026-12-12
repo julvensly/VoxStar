@@ -187,8 +187,6 @@ export async function createEvenement(req, res) {
       nom,
       description,
       categorie_id,
-      date_debut,
-      date_fin,
       localisation
     } = req.body
 
@@ -203,17 +201,6 @@ export async function createEvenement(req, res) {
       return res.status(400).json({
         success: false,
         message: 'L’affiche de l’événement est obligatoire.'
-      })
-    }
-
-    if (
-      date_debut &&
-      date_fin &&
-      new Date(date_fin) < new Date(date_debut)
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: 'La date de fin doit être après la date de début.'
       })
     }
 
@@ -240,13 +227,11 @@ export async function createEvenement(req, res) {
         description,
         image_url,
         categorie_id,
-        date_debut,
-        date_fin,
         localisation,
         organisateur_id,
         statut
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'brouillon')
+      VALUES ($1, $2, $3, $4, $5, $6, 'brouillon')
       RETURNING *
       `,
       [
@@ -254,8 +239,6 @@ export async function createEvenement(req, res) {
         description || null,
         imageUrl,
         categorie_id || null,
-        date_debut || null,
-        date_fin || null,
         localisation || null,
         userId
       ]
@@ -302,8 +285,6 @@ export async function updateEvenement(req, res) {
       nom: 'nom',
       description: 'description',
       categorie_id: 'categorie_id',
-      date_debut: 'date_debut',
-      date_fin: 'date_fin',
       localisation: 'localisation',
       statut: 'statut'
     }

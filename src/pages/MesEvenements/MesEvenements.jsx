@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import {
+  PlusCircle,
+  Users,
+  ArrowLeft,
+  CalendarDays
+} from 'lucide-react'
 import './MesEvenements.css'
 
 const API_URL = 'https://voxstar.onrender.com/api'
@@ -75,7 +81,9 @@ function MesEvenements() {
       const data = await response.json()
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Impossible de charger les participants.')
+        throw new Error(
+          data.message || 'Impossible de charger les participants.'
+        )
       }
 
       setParticipants(data.inscrits || [])
@@ -84,6 +92,10 @@ function MesEvenements() {
     } finally {
       setLoadingParticipants(false)
     }
+  }
+
+  function creerEvenement() {
+    navigate('/creer-evenement')
   }
 
   function formatDate(date) {
@@ -109,6 +121,7 @@ function MesEvenements() {
     <main className="my-events-page">
 
       <header className="my-events-header">
+
         {selectedEvent && (
           <button
             className="my-events-back"
@@ -118,7 +131,8 @@ function MesEvenements() {
               setError('')
             }}
           >
-            ← Retour
+            <ArrowLeft size={17} />
+            Retour
           </button>
         )}
 
@@ -131,6 +145,31 @@ function MesEvenements() {
             ? selectedEvent.nom
             : 'Gérez les événements que vous avez créés.'}
         </p>
+
+        {!selectedEvent && (
+          <button
+            onClick={creerEvenement}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '9px',
+              marginTop: '18px',
+              padding: '12px 18px',
+              border: 'none',
+              borderRadius: '10px',
+              background: 'linear-gradient(135deg, #f0d36b, #b58b20)',
+              color: '#111',
+              fontWeight: 'bold',
+              fontSize: '14px',
+              cursor: 'pointer'
+            }}
+          >
+            <PlusCircle size={19} />
+            Créer un événement
+          </button>
+        )}
+
       </header>
 
       {error && (
@@ -158,7 +197,8 @@ function MesEvenements() {
                 />
 
                 <div className="my-event-info">
-                  <span className="my-event-status">
+
+                 <span className="my-event-status">
                     {event.statut === 'publie'
                       ? 'Publié'
                       : event.statut === 'brouillon'
@@ -169,11 +209,8 @@ function MesEvenements() {
                   <h2>{event.nom}</h2>
 
                   <p>
-                    📅 Fin : {formatDate(event.date_fin)}
-                  </p>
-
-                  <p>
-                    👥 {event.nombre_inscrits || 0} participants
+                    <Users size={16} style={{ verticalAlign: 'middle' }} />
+                    {' '}{event.nombre_inscrits || 0} participants
                   </p>
 
                   <button
@@ -182,6 +219,7 @@ function MesEvenements() {
                   >
                     VOIR LES PARTICIPANTS
                   </button>
+
                 </div>
 
               </article>
@@ -192,7 +230,7 @@ function MesEvenements() {
       )}
 
       {selectedEvent && (
-         <section className="my-participants-section">
+        <section className="my-participants-section">
 
           <div className="my-participants-summary">
             <strong>{participants.length}</strong>

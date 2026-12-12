@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { PlusCircle, Users, MapPin } from 'lucide-react'
 import './Evenements.css'
 
 const API_URL = 'https://voxstar.onrender.com/api'
@@ -10,8 +11,6 @@ function Evenements() {
   const [evenements, setEvenements] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [participating, setParticipating] = useState(null)
-  const [messages, setMessages] = useState({})
 
   useEffect(() => {
     loadEvenements()
@@ -38,156 +37,140 @@ function Evenements() {
     }
   }
 
-  async function participer(event) {
+  function participer(event) {
     const token = localStorage.getItem('voxstar_token')
 
     if (!token) {
       navigate('/connexion', {
-        state: { from: '/evenements' }
+        state: {
+          from: `/repondre-evenement/${event.id}`
+        }
       })
       return
     }
 
-    setParticipating(event.id)
-    setMessages(prev => ({ ...prev, [event.id]: '' }))
+    navigate(`/repondre-evenement/${event.id}`)
+  }
 
-    try {
-      const response = await fetch(
-        `${API_URL}/evenements/${event.id}/inscrire`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      )
+  function creerEvenement() {
+    const token = localStorage.getItem('voxstar_token')
 
-      const data = await response.json()
-
-      if (!response.ok || data.success === false) {
-        throw new Error(data.message || 'Inscription impossible.')
-      }
-
-      setMessages(prev => ({
-        ...prev,
-        [event.id]: data.message || 'Inscription réussie !'
-      }))
-
-      await loadEvenements()
-    } catch (err) {
-      setMessages(prev => ({
-        ...prev,
-        [event.id]: err.message
-      }))
-    } finally {
-      setParticipating(null)
+    if (!token) {
+      navigate('/connexion', {
+        state: { from: '/creer-evenement' }
+      })
+      return
     }
-  }
 
-  function formatDate(date) {
-    if (!date) return 'Date non précisée'
-
-    return new Date(date).toLocaleDateString('fr-FR', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    })
-  }
-
-  if (loading) {
-    return (
-      <div className="events-loading">
-        <div className="events-spinner"></div>
-        <p>Chargement des événements...</p>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="events-empty">
-        <p>{error}</p>
-        <button onClick={loadEvenements}>Réessayer</button>
-      </div>
-    )
-  }
-
-  if (evenements.length === 0) {
-    return (
-      <div className="events-empty">
-        <h2>Aucun événement disponible</h2>
-        <p>Les nouveaux événements apparaîtront ici.</p>
-      </div>
-    )
+    navigate('/creer-evenement')
   }
 
   return (
     <main className="events-page">
-      <div className="events-feed">
-        {evenements.map(event => (
-          <section className="event-slide" key={event.id}>
-            <img
-              className="event-background"
-              src={event.image_url}
-              alt={event.nom}
-            />
 
-            <div className="event-overlay"></div>
+      <header style={{
+        width: '100%',
+        maxWidth: '700px',
+        margin: '0 auto 22px',
+        padding: '0 15px',
+        boxSizing: 'border-box',
+        display: 'flex',
+        justifyContent: 'flex-end'
+      }}>
+        <button
+          onClick={creerEvenement}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '9px',
+            padding: '12px 18px',
+            border: 'none',
+            borderRadius: '10px',
+            background: 'linear-gradient(135deg, #f0d36b, #b58b20)',
+            color: '#111',
+            fontWeight: 'bold',
+            fontSize: '14px',
+            cursor: 'pointer'
+          }}
+        >
+          <PlusCircle size={19} />
+          Créer un événement
+        </button>
+      </header>
 
-            <div className="event-content">
-              <div className="event-top">
-                <span className="event-category">
-                  {event.categorie_nom || 'Loisirs'}
-                </span>
+      {loading ? (
+        <div className="events-loading">
+          <div className="events-spinner"></div>
+          <p>Chargement des événements...</p>
+        </div>
+      ) : error ? (
+        <div className="events-empty">
+          <p>{error}</p>
+          <button onClick={loadEvenements}>Réessayer</button>
+        </div>
+      ) : evenements.length === 0 ? (
+        <div className="events-empty">
+          <h2>Aucun événement disponible</h2>
+          <p>Les nouveaux événements apparaîtront ici.</p>
+        </div>
+      ) : (
+        <div className="events-feed">
+          {evenements.map(event => (
+            <section className="event-slide" key={event.id}>
+              <img
+                className="event-background"
+                src={event.image_url}
+                alt={event.nom}
+              />
 
-                <span className="event-participants">
-                  👥 {event.nombre_inscrits || 0} participants
-                </span>
+              <div className="event-overlay"></div>
+
+              <div className="event-content">
+                <div className="event-top">
+                  <span className="event-category">
+                    {event.categorie_nom || 'Loisirs'}
+                  </span>
+
+                  <span className="event-participants">
+                    <Users size={16} />
+                    {event.nombre_inscrits || 0} participants
+                  </span>
+                </div>
+
+                <div className="event-information">
+                  <p className="event-organizer">
+                    Organisé par {event.organisateur_nom || 'Organisateur'}
+                  </p>
+
+                  <h2>{event.nom}</h2>
+
+                  {event.description && (
+                    <p className="event-description">
+                      {event.description}
+                    </p>
+                  )}
+
+                  {event.localisation && (
+                    <p className="event-location">
+                      <MapPin size={16} />
+                      {event.localisation}
+                    </p>
+                  )}
+
+                  <button
+                    className="event-participate"
+                    onClick={() => participer(event)}
+                  >
+                    PARTICIPER
+                  </button>
+                </div>
               </div>
+            </section>
+          ))}
+        </div>
+      )}
 
-              <div className="event-information">
-                <p className="event-organizer">
-                  Organisé par {event.organisateur_nom || 'Organisateur'}
-                </p>
-
-                <h2>{event.nom}</h2>
-
-                {event.description && (
-                  <p className="event-description">
-                    {event.description}
-                  </p>
-                )}
-
-                {event.localisation && (
-                  <p className="event-location">
-                    📍 {event.localisation}
-                  </p>
-                )}
-
-                <p className="event-date">
-                  📅 Fin : {formatDate(event.date_fin)}
-                </p>
-
-                <button
-                  className="event-participate"
-                  onClick={() => participer(event)}
-                  disabled={participating === event.id}
-                >
-                  {participating === event.id
-                    ? 'Chargement...'
-                    : 'PARTICIPER'}
-                </button>
-
-                {messages[event.id] && (
-                  <p className="event-message">
-                    {messages[event.id]}
-                  </p>
-                )}
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
     </main>
   )
 }

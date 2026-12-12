@@ -130,6 +130,47 @@
   flex-shrink: 0;
 }
 
+/* MENU COMME UNE PAGE NORMALE */
+
+.menu-page {
+  width: 100%;
+  min-height: 75vh;
+  padding-top: 45px;
+  box-sizing: border-box;
+}
+
+.menu-page .menu-panel {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 60vh;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+
+.menu-page .menu-panel.open {
+  transform: none;
+}
+
+.menu-page .menu-header {
+  display: none;
+}
+
+.menu-page .menu-content {
+  width: 100%;
+  padding: 15px 20px;
+  margin: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
 @media (max-width: 480px) {
   .menu-panel {
     width: 290px;
@@ -154,28 +195,13 @@
     min-height: 100px;
     font-size: 12px;
   }
-}
 
-/* Menu kòm yon paj nòmal */
-.menu-page {
-  width: 100%;
-  min-height: 60vh;
-}
+  .menu-page {
+    padding-top: 45px;
+  }
 
-.menu-page .menu-panel {
-  position: relative;
-  top: auto;
-  right: auto;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  min-height: 60vh;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
-  overflow: visible;
-}
-
-.menu-page .menu-panel.open {
-  transform: none;
+  .menu-page .menu-content {
+    padding: 15px 12px;
+    gap: 10px;
+  }
 }
