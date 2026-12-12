@@ -13,7 +13,6 @@ function VoteurMenu({ onClose }) {
   const navigate = useNavigate()
 
   const openPage = (path) => {
-    onClose()
     navigate(path)
   }
 

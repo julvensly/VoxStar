@@ -15,7 +15,7 @@
 
 .menu-panel {
   position: fixed;
-  top: 0;
+  top: 52px;
   right: 0;
   width: 310px;
   max-width: 85%;

@@ -17,7 +17,6 @@ function AdminMenu({ onClose }) {
   const navigate = useNavigate()
 
   const openPage = (path) => {
-    onClose()
     navigate(path)
   }
 
