@@ -17,6 +17,7 @@ import Reglement from './pages/Reglement/Reglement'
 import Contact from './pages/Contact/Contact'
 import Candidat from './pages/Candidat/Candidat'
 import Concours from './pages/Concours/Concours'
+import Evenements from './pages/Evenements/Evenements.jsx'
 import MonCompte from './pages/MonCompte/MonCompte'
 import Inscription from './pages/Inscription/Inscription'
 import InscriptionCandidat from './pages/InscriptionCandidat/InscriptionCandidat.jsx'
@@ -47,6 +48,7 @@ function App() {
           <Route path="/reglement" element={<Reglement />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/concours" element={<Concours />} /> 
+          <Route path="/evenements" element={<Evenements />} />
           <Route path="/devenir-candidat" element={<Candidat />} />
           <Route path="/mon-compte" element={<MonCompte />} />
           <Route path="/inscription" element={<Inscription />} />
