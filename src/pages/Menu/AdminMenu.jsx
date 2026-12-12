@@ -8,7 +8,8 @@ import {
   Target,
   PlusCircle,
   Settings,
-  Users
+  Users,
+  CalendarDays
 } from 'lucide-react'
 import './Menu.css'
 
@@ -64,6 +65,11 @@ function AdminMenu({ onClose }) {
         <button onClick={() => openPage('/concours')}>
           <Target size={23} />
           <span>Concours</span>
+        </button>
+
+        <button onClick={() => openPage('/mes-evenements')}>
+          <CalendarDays size={23} />
+          <span>Mes événements</span>
         </button>
 
         <button onClick={() => openPage('/admin/concours/creer')}>

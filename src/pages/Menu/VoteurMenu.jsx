@@ -4,7 +4,8 @@ import {
   ScrollText,
   Phone,
   Star,
-  Trophy
+  Trophy,
+  CalendarDays
 } from 'lucide-react'
 import './Menu.css'
 
@@ -55,6 +56,11 @@ function VoteurMenu({ onClose }) {
         <button onClick={() => openPage('/classement')}>
           <Trophy size={23} />
           <span>Classement</span>
+        </button>
+
+        <button onClick={() => openPage('/mes-evenements')}>
+          <CalendarDays size={23} />
+          <span>Mes événements</span>
         </button>
 
       </nav>

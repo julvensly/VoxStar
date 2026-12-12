@@ -1,0 +1,208 @@
+.my-events-page {
+  width: 100%;
+  min-height: 75vh;
+  padding: 20px 15px 35px;
+  background: transparent;
+  color: white;
+}
+
+.my-events-header {
+  margin-bottom: 22px;
+}
+
+.my-events-header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.my-events-header p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.my-events-back {
+  margin-bottom: 15px;
+  padding: 9px 15px;
+  border: 1px solid #c99b36;
+  border-radius: 9px;
+  background: transparent;
+  color: #e8bd55;
+}
+
+.my-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.my-event-card {
+  overflow: hidden;
+  border: 1px solid #302a1d;
+  border-radius: 15px;
+  background: #111;
+}
+
+.my-event-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.my-event-info {
+  padding: 16px;
+}
+
+.my-event-info h2 {
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.my-event-info p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.my-event-status {
+  color: #e8bd55;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.my-event-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #d6aa45;
+  color: #000;
+  font-weight: 800;
+}
+
+.my-participants-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  background: #151515;
+}
+
+.my-participants-summary strong {
+  color: #e8bd55;
+  font-size: 30px;
+}
+
+.my-participants-summary span {
+  color: #ddd;
+}
+
+.my-ranking-notice {
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid #51401e;
+  border-radius: 10px;
+  color: #e8bd55;
+  background: #17130b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.my-participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.my-participant-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  background: #111;
+}
+
+.my-participant-number {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #302616;
+  color: #e8bd55;
+  font-weight: bold;
+}
+
+.my-participant-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-participant-info h3 {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.my-participant-info p {
+  margin: 5px 0 0;
+  color: #999;
+  font-size: 11px;
+}
+
+.my-discuss-button {
+  padding: 9px 12px;
+  border: 1px solid #d6aa45;
+  border-radius: 8px;
+  background: transparent;
+  color: #e8bd55;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.my-discuss-button:disabled {
+  opacity: 0.5;
+}
+
+.my-events-empty,
+.my-events-loading {
+  padding: 45px 15px;
+  text-align: center;
+  color: #aaa;
+}
+
+.my-events-empty h2 {
+  color: white;
+}
+
+.my-events-error {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 9px;
+  background: #381818;
+  color: #ffaaaa;
+  font-size: 13px;
+}
+
+.my-events-spinner {
+  width: 35px;
+  height: 35px;
+  margin: auto;
+  border: 4px solid #333;
+  border-top-color: #e8bd55;
+  border-radius: 50%;
+  animation: my-events-spin 0.8s linear infinite;
+}
+
+@keyframes my-events-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

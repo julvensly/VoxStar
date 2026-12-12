@@ -5,7 +5,8 @@ import {
   Phone,
   Star,
   Trophy,
-  Target
+  Target,
+  CalendarDays
 } from 'lucide-react'
 import './Menu.css'
 
@@ -61,6 +62,11 @@ function CandidatMenu({ onClose }) {
         <button onClick={() => openPage('/concours')}>
           <Target size={23} />
           <span>Concours</span>
+        </button>
+
+        <button onClick={() => openPage('/mes-evenements')}>
+          <CalendarDays size={23} />
+          <span>Mes événements</span>
         </button>
 
       </nav>
