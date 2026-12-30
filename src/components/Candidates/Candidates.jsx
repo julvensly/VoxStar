@@ -92,7 +92,26 @@ function Candidates() {
       window.alert(error.message || "Erreur lors du vote")
     }
   }
+const shareCandidate = async (candidateId, candidateName) => {
+    const url = "https://voxstar.onrender.com/share/candidate/" + candidateId
 
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: candidateName,
+          text: `Découvrez ${candidateName} sur VoxStar.`,
+          url
+        })
+      } else {
+        await navigator.clipboard.writeText(url)
+        window.alert("Lien du candidat copié avec succès!")
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        window.alert("Impossible de partager ce candidat.")
+      }
+    }
+  }
   if (loading) {
     return (
       <section className="candidates">
