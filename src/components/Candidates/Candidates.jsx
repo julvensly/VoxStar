@@ -218,6 +218,14 @@ function Candidates() {
                   >
                     Voter
                   </button>
+               <button
+                    type="button"
+                    className="concours-share-button"
+                    onClick={() => shareConcours(item.id, item.name)}
+                  >
+                    PARTAGER
+                  </button>
+                
                 </div>
               </div>
             )
