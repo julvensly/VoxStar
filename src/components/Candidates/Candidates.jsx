@@ -94,26 +94,30 @@ function Candidates() {
       window.alert(error.message || "Erreur lors du vote")
     }
   }
-const shareCandidate = async (candidateId, candidateName) => {
-    const url = "https://voxstar.onrender.com/share/candidate/" + candidateId
 
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: candidateName,
-          text: `Découvrez ${candidateName} sur VoxStar.`,
-          url
-        })
-      } else {
-        await navigator.clipboard.writeText(url)
-        window.alert("Lien du candidat copié avec succès!")
-      }
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        window.alert("Impossible de partager ce candidat.")
-      }
+const shareCandidate = async (candidateId, candidateName) => {
+  const url =
+    `https://voxstar.onrender.com/share/candidate/${candidateId}`
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: `${candidateName} | VoxStar`,
+        text: `Découvrez ${candidateName} sur VoxStar.`,
+        url
+      })
+    } else {
+      await navigator.clipboard.writeText(url)
+      window.alert('Lien du candidat copié avec succès!')
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      console.error('Share candidate error:', error)
+      window.alert('Impossible de partager ce candidat.')
     }
   }
+}
+
   if (loading) {
     return (
       <section className="candidates">
@@ -239,15 +243,18 @@ const shareCandidate = async (candidateId, candidateName) => {
                   >
                     Voter
                   </button>
-               <button
-                    type="button"
-                    className="concours-share-button"
-                    onClick={() => shareCandidate(Candidate.id, candidate.full_name)}
-                  >
-                    PARTAGER
-                  </button>
-                
-                </div>
+                  
+<button
+  type="button"
+  className="concours-share-button"
+  onClick={() =>
+    shareCandidate(candidate.id, candidate.full_name)
+  }
+>
+  PARTAGER
+</button>
+
+                 </div>
               </div>
             )
           )}
