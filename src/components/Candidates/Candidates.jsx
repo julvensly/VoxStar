@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { voteCandidate } from '../../services/api.js'
 import './Candidates.css'
-
+import { useNavigate } from 'react-router-dom
+  
 const API_URL = 'https://voxstar.onrender.com'
 const SERVEUR_URL = 'https://voxstar.onrender.com'
 
 function Candidates() {
-
+  
+  const navigate = useNavigate()
   const [candidates, setCandidates] = useState([])
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
