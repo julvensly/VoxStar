@@ -242,7 +242,7 @@ const shareCandidate = async (candidateId, candidateName) => {
                <button
                     type="button"
                     className="concours-share-button"
-                    onClick={() => shareConcours(item.id, item.name)}
+                    onClick={() => shareCandidate(Candidate.id, candidate.full_name)}
                   >
                     PARTAGER
                   </button>
