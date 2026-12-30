@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { voteCandidate } from '../../services/api.js'
 import './Candidates.css'
-import { useNavigate } from 'react-router-dom
+import { useNavigate } from 'react-router-dom'
   
 const API_URL = 'https://voxstar.onrender.com'
 const SERVEUR_URL = 'https://voxstar.onrender.com'
