@@ -93,7 +93,7 @@ function Concours() {
       if (navigator.share) {
         await navigator.share({
           title: concoursName,
-          text: `Découvrez le concours ${concoursName} sur VoxStar.`,
+          text: `Découvrez le concour ${concoursName} sur VoxStar pour avoir la chance de remporter une prime de 10000 HTG, cette somme sera directement remise au vainqueur du concour.`,
           url
         })
       } else {
